@@ -2,7 +2,7 @@
 
 把项目文档、对话记录和可调用的工具放在同一个工作区。用户提问时，系统根据项目记忆设置检索资料，把相关片段和出处交给模型，再将答案与工具调用过程流式返回。
 
-**开源二次开发**，基于 [keinsaasforever/better-chatbot](https://github.com/keinsaasforever/better-chatbot/tree/6f4183566bc48616303cb84055f11f79578c82fe) 的 Navigator Community Edition，源自 [cgoinglove/better-chatbot](https://github.com/cgoinglove/better-chatbot)。保留原 [MIT 许可证](LICENSE) 和署名。上游已实现聊天、Agent、工具、项目记忆与 RAG。本次维护聚焦检索开关、证据去重、引用排序和本地配置。
+基于 [keinsaasforever/better-chatbot](https://github.com/keinsaasforever/better-chatbot/tree/6f4183566bc48616303cb84055f11f79578c82fe) 的 Navigator Community Edition，源自 [cgoinglove/better-chatbot](https://github.com/cgoinglove/better-chatbot)。保留原 [MIT 许可证](LICENSE) 和署名。
 
 [检索实现](docs/KNOWLEDGE_BASE_TOOL.md) · [配置指南](docs/self-hosting.md) · [维护记录](docs/maintenance.md) · [文档索引](docs/README.md) · [本次代码差异](https://github.com/Yaaaan7/agent-knowledge-workspace/compare/1ac69ec...main)
 
