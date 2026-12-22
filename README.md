@@ -4,7 +4,7 @@
 
 **开源二次开发**，基于 [keinsaasforever/better-chatbot](https://github.com/keinsaasforever/better-chatbot/tree/6f4183566bc48616303cb84055f11f79578c82fe) 的 Navigator Community Edition，源自 [cgoinglove/better-chatbot](https://github.com/cgoinglove/better-chatbot)。保留原 [MIT 许可证](LICENSE) 和署名。上游已实现聊天、Agent、工具、项目记忆与 RAG。本次维护聚焦检索开关、证据去重、引用排序和本地配置。
 
-[检索实现](docs/KNOWLEDGE_BASE_TOOL.md) · [配置指南](docs/self-hosting.md) · [维护记录](docs/maintenance.md) · [本次代码差异](https://github.com/Yaaaan7/agent-knowledge-workspace/compare/1ac69ec...main)
+[检索实现](docs/KNOWLEDGE_BASE_TOOL.md) · [配置指南](docs/self-hosting.md) · [维护记录](docs/maintenance.md) · [文档索引](docs/README.md) · [本次代码差异](https://github.com/Yaaaan7/agent-knowledge-workspace/compare/1ac69ec...main)
 
 ## 适用场景
 

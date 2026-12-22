@@ -2221,4 +2221,4 @@ That's it! Now when the agent wants to send an email:
 - [AI SDK MCP Integration](https://ai-sdk.dev/docs/ai-sdk-core/mcp-tools) - Remote MCP servers with AI SDK
 - [assistant-ui](https://assistant-ui.com) - UI component patterns
 - [mastra-hitl UI Code](https://github.com/assistant-ui/mastra-hitl/tree/main/components/tools) - Source for UI components (we adapt these)
-- [Your Project's MCP Setup](../mcp-server-setup-and-tool-testing.md) - Existing remote MCP configuration
+- [Your Project's MCP Setup](./mcp-server-setup-and-tool-testing.md) - Existing remote MCP configuration
