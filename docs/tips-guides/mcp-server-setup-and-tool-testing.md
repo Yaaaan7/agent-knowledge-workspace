@@ -1,3 +1,5 @@
+> 上游历史资料。当前二次开发版的配置、验证状态和维护范围见[项目首页](../../README.md)。
+
 # 🔧 MCP Server Configuration Guide
 
 > This guide explains how to add MCP servers by defining their configuration in JSON format. Each MCP server entry is stored in the database and supports different transport types: `stdio`, `SSE`, and `StreamableHTTP`.

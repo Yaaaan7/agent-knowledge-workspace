@@ -1,3 +1,5 @@
+> 上游历史资料。当前二次开发版的配置、验证状态和维护范围见[项目首页](../README.md)。
+
 # E2B template for Remotion + Next.js skills
 
 This repository includes a custom E2B template Dockerfile and sandbox helpers so every sandbox session starts from the same preinstalled toolchain.

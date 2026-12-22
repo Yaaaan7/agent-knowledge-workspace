@@ -1,3 +1,5 @@
+> 上游历史资料。当前二次开发版的配置、验证状态和维护范围见[项目首页](../../README.md)。
+
 # 🎯 System Prompts & Chat Customization Guide
 
 > Transform your chatbot experience with powerful system prompt customization. The better-chatbot uses a sophisticated multi-layered prompt system that adapts to your preferences, project context, and MCP tool usage — making every conversation more personalized and effective.

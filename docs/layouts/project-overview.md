@@ -1,3 +1,5 @@
+> 上游历史资料。当前二次开发版的配置、验证状态和维护范围见[项目首页](../../README.md)。
+
 # Layout — Project detail, Overview tab
 
 Route: `/projects/{id}` — `apps/web/src/components/projects/project-workspace.tsx`

@@ -1,3 +1,5 @@
+> 上游历史资料。当前二次开发版的配置、验证状态和维护范围见[项目首页](README.md)。
+
 # Changelog
 
 ## [2.0.0](https://github.com/keinsaasforever/better-chatbot/compare/v1.26.0...v2.0.0) (2026-11-04)

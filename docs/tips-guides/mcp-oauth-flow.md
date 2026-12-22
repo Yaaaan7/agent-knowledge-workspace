@@ -1,3 +1,5 @@
+> 上游历史资料。当前二次开发版的配置、验证状态和维护范围见[项目首页](../../README.md)。
+
 ## 🔐 MCP OAuth Flow
 
 The app acts as the OAuth client and stores OAuth sessions in PostgreSQL. On server startup, MCP clients attempt to connect. If authentication is required, the client enters the authorizing state and the UI prompts the user to authorize.

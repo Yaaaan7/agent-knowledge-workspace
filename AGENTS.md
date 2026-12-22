@@ -21,7 +21,7 @@ the repository root.
 | --- | --- |
 | `pnpm dev` | Run locally |
 | `pnpm build` / `pnpm start` | Production build and run |
-| `pnpm check` | Lint, typecheck, unit tests — the gate before every commit |
+| `pnpm check` | Run lint, type checks and unit tests with dependencies installed |
 | `pnpm test` / `pnpm test:e2e` | Vitest / Playwright |
 | `pnpm db:migrate` / `pnpm db:studio` | Apply migrations / browse the database |
 | `pnpm db:check-parity` | Verify a journal replay matches the schema |
@@ -29,7 +29,7 @@ the repository root.
 
 ## Conventions
 
-- **Verification gate:** `pnpm check` before every commit. Add `pnpm build` for
+- **Verification:** `pnpm check` before every commit. Add `pnpm build` for
   changes to streaming, the schema, or the client/server boundary.
 - **Commits:** Conventional Commits (`feat:`, `fix:`, `docs:`, …). Filenames
   are kebab-case. Biome formats and lints on commit.

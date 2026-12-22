@@ -1,18 +1,5 @@
-# Security
+# 安全说明
 
-## Reporting a vulnerability
+本仓库是独立维护的二次开发快照。请勿在公开 Issue、日志、截图或示例配置中提交密钥、用户资料或完整请求。若仓库已启用 GitHub 私密安全报告，可使用 Security 页面的私密报告入口。上游服务由各项目独立维护。
 
-Please report security issues privately, never in a public issue:
-
-- [Open a private security advisory](https://github.com/keinsaasforever/better-chatbot/security/advisories/new), or
-- email **support@keinsaas.com**.
-
-Include what you found, how to reproduce it, and what an attacker could do with
-it. We confirm receipt within three working days and keep you posted until it
-is fixed. We credit reporters in the release notes unless you prefer otherwise.
-
-## Supported versions
-
-Security fixes go into the latest release on `main`. Copies made with the
-Deploy button receive them through the weekly update pull request (see
-[Updating](docs/self-hosting.md#updating)).
+部署前复核登录来源、文件访问、MCP 授权及外部模型的数据范围。历史依赖未进行完整升级验证。
