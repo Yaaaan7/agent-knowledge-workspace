@@ -140,19 +140,27 @@ export async function buildProjectRetrievalPrompt(input: {
     return { prompt: "", sources: [] };
   }
 
+  // Check the switch before sending the query to any project retriever.
+  // A missing project or failed lookup leaves project memory off for this turn.
+  try {
+    const [project] = await pgDb
+      .select({ memoryEnabled: ProjectTable.memoryEnabled })
+      .from(ProjectTable)
+      .where(eq(ProjectTable.id, input.projectId))
+      .limit(1);
+    if (!project?.memoryEnabled) return { prompt: "", sources: [] };
+  } catch {
+    console.warn("[project retrieval] memory settings unavailable");
+    return { prompt: "", sources: [] };
+  }
+
   const [
-    projectResult,
     agentsetResult,
     vectorChunks,
     ftsChunks,
     statusSnapshot,
     graphFacts,
   ] = await Promise.allSettled([
-    pgDb
-      .select({ memoryEnabled: ProjectTable.memoryEnabled })
-      .from(ProjectTable)
-      .where(eq(ProjectTable.id, input.projectId))
-      .limit(1),
     searchProjectKnowledge({
       userId: input.userId,
       projectId: input.projectId,
@@ -172,13 +180,6 @@ export async function buildProjectRetrievalPrompt(input: {
     getLatestProjectStatusSnapshot(input.projectId),
     getProjectGraphContext(input.projectId, trimmed),
   ]);
-
-  if (
-    projectResult.status !== "fulfilled" ||
-    !projectResult.value[0]?.memoryEnabled
-  ) {
-    return { prompt: "", sources: [] };
-  }
 
   const parts: string[] = [];
   const sources: RetrievalSource[] = [];

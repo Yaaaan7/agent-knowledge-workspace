@@ -1,4 +1,5 @@
 import "server-only";
+import { rankSources } from "./rank-sources";
 import { pgDb } from "@/lib/db/pg/db.pg";
 import { KnowledgeBaseTable } from "@/lib/db/pg/schema.pg";
 import { eq } from "drizzle-orm";
@@ -153,6 +154,7 @@ export async function searchKnowledgeBaseNamespaces(input: {
   limit?: number;
 }): Promise<RetrievalSource[]> {
   const limit = input.limit ?? getAgentsetRetrievalRerankLimit();
+  const minScore = getAgentsetRetrievalMinScore();
   if (!input.namespaceIds.length) return [];
 
   const settled = await Promise.allSettled(
@@ -161,7 +163,7 @@ export async function searchKnowledgeBaseNamespaces(input: {
         topK: 20,
         rerank: true,
         rerankLimit: limit,
-        minScore: getAgentsetRetrievalMinScore(),
+        minScore,
         mode: "semantic",
         includeMetadata: true,
       }),
@@ -177,25 +179,23 @@ export async function searchKnowledgeBaseNamespaces(input: {
     return [];
   });
 
-  return rows
-    .sort((a, b) => (b.score ?? 0) - (a.score ?? 0))
-    .slice(0, limit)
-    .map((row, index) => {
-      const metadata = (row.metadata ?? {}) as Record<string, unknown>;
-      const text = row.text ?? "";
-      const { navigatorDocumentId, agentsetDocumentId } =
-        resolveChunkDocumentIds(metadata);
-      return {
-        rank: index + 1,
-        content: text,
-        source: (metadata.filename as string | undefined) ?? "document",
-        similarity: row.score ?? 0,
-        documentId: navigatorDocumentId ?? null,
-        agentsetDocumentId: agentsetDocumentId ?? null,
-        chunkId: row.id ?? null,
-        pageNumber: readChunkPageNumber(metadata),
-        sequenceNumber: readChunkSequenceNumber(metadata),
-        figureUrls: extractFigureUrls(text),
-      };
-    });
+  const hits = rows.map((row, index) => {
+    const metadata = (row.metadata ?? {}) as Record<string, unknown>;
+    const text = row.text ?? "";
+    const { navigatorDocumentId, agentsetDocumentId } =
+      resolveChunkDocumentIds(metadata);
+    return {
+      rank: index + 1,
+      content: text,
+      source: (metadata.filename as string | undefined) ?? "document",
+      similarity: row.score ?? 0,
+      documentId: navigatorDocumentId ?? null,
+      agentsetDocumentId: agentsetDocumentId ?? null,
+      chunkId: row.id ?? null,
+      pageNumber: readChunkPageNumber(metadata),
+      sequenceNumber: readChunkSequenceNumber(metadata),
+      figureUrls: extractFigureUrls(text),
+    };
+  });
+  return rankSources(hits, minScore, limit);
 }

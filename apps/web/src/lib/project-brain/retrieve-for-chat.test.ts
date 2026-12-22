@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const { dbSelect } = vi.hoisted(() => ({ dbSelect: vi.fn() }));
 
@@ -26,6 +26,10 @@ import { buildProjectRetrievalPrompt } from "./retrieve-for-chat";
 const { searchProjectKnowledge } = await import("@/lib/agentset/retrieval");
 
 describe("buildProjectRetrievalPrompt", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
   function mockProjectMemoryEnabled(memoryEnabled = true) {
     let call = 0;
     dbSelect.mockImplementation(() => {
@@ -98,9 +102,24 @@ describe("buildProjectRetrievalPrompt", () => {
         query: "What is Baudynamik?",
       }),
     ).resolves.toEqual({ prompt: "", sources: [] });
+    expect(searchProjectKnowledge).not.toHaveBeenCalled();
+    expect(dbSelect).toHaveBeenCalledTimes(1);
   });
 
-  it("builds prompt for relevant matches", async () => {
+  it("skips all project retrieval if the settings lookup fails", async () => {
+    dbSelect.mockImplementationOnce(() => {
+      throw new Error("offline");
+    });
+    const result = await buildProjectRetrievalPrompt({
+      userId: "user-1",
+      projectId: "project-1",
+      query: "What is Baudynamik?",
+    });
+    expect(result).toEqual({ prompt: "", sources: [] });
+    expect(searchProjectKnowledge).not.toHaveBeenCalled();
+  });
+
+  it("builds prompt for relevant matches after the memory check", async () => {
     mockProjectMemoryEnabled();
     vi.mocked(searchProjectKnowledge).mockResolvedValue({
       backend: "agentset",

@@ -1,5 +1,5 @@
 {
-  "name": "better-chatbot",
+  "name": "agent-knowledge-workspace",
   "version": "2.0.0",
   "private": true,
   "author": "keinsaas",
@@ -9,16 +9,13 @@
     "dev": "turbo run dev --filter=web",
     "dev:web": "turbo run dev --filter=web",
     "dev:desktop": "turbo run dev --filter=desktop",
-    "dev:gateway": "turbo run dev --filter=gateway",
     "dev:turbopack": "pnpm --filter web dev:turbopack",
     "dev:https": "pnpm --filter web dev:https",
-    "voice:bridge": "tsx scripts/voice-device-bridge.ts",
     "build": "turbo run build --filter=web",
     "build:web": "turbo run build --filter=web...",
     "build:desktop": "turbo run build --filter=desktop",
     "dist:desktop:mac": "pnpm --filter desktop dist:mac",
     "dist:desktop:win": "pnpm --filter desktop dist:win",
-    "build:gateway": "turbo run build --filter=gateway",
     "start": "pnpm --filter web start",
     "build:local": "pnpm --filter web build:local",
     "test": "turbo run test",
@@ -50,33 +47,32 @@
     "db:check": "pnpm --filter web db:check",
     "rag:backfill-embeddings": "dotenv -- tsx scripts/backfill-document-embeddings.ts",
     "org:repair-active-workspaces": "dotenv -- tsx scripts/repair-stale-active-workspaces.ts",
-    "docker-compose:up": "docker-compose -f docker/compose.yml up -d --build",
-    "docker-compose:down": "docker-compose -f docker/compose.yml down",
-    "docker-compose:logs": "docker-compose -f docker/compose.yml logs -f",
-    "docker-compose:ps": "docker-compose -f docker/compose.yml ps",
-    "docker-compose:update": "git pull && docker-compose -f docker/compose.yml up -d --build",
-    "docker:pg": "docker run --name navigator-pg -e POSTGRES_PASSWORD=your_password -e POSTGRES_USER=your_username -e POSTGRES_DB=your_database_name -p 5432:5432 -d postgres",
-    "docker:redis": "docker run --name navigator-redis -p 6379:6379 -d redis:7-alpine",
+    "docker-compose:up": "docker compose --env-file .env -f docker/compose.yml up -d --build",
+    "docker-compose:down": "docker compose --env-file .env -f docker/compose.yml down",
+    "docker-compose:logs": "docker compose --env-file .env -f docker/compose.yml logs -f",
+    "docker-compose:ps": "docker compose --env-file .env -f docker/compose.yml ps",
+    "docker-compose:update": "git pull && docker compose --env-file .env -f docker/compose.yml up -d --build",
+    "docker:pg": "docker compose --env-file .env -f docker/compose.yml up -d postgres",
+    "docker:redis": "docker compose --env-file .env -f docker/compose.yml --profile redis up -d redis",
     "docker:app": "docker build -f docker/Dockerfile -t navigator . && docker run -p 3000:3000 -e NO_HTTPS=1 navigator",
     "prepare": "husky",
     "playwright:install": "playwright install",
-    "check": "pnpm lint:fix && pnpm check-types && pnpm test",
+    "check": "pnpm lint && pnpm check-types && pnpm test",
     "e2b:template:build": "cd e2b/build && npm install --silent && npx tsx build.ts",
     "e2b:diagnose": "node scripts/e2b/diagnose.mjs",
-    "e2b:smoke": "node scripts/e2b/smoke.mjs"
+    "e2b:smoke": "node scripts/e2b/smoke.mjs",
+    "test:ranking": "node --test tests/offline/rank-sources.test.mjs"
   },
   "dependencies": {
     "consola": "^3.4.2",
     "dotenv": "^16.6.1",
     "drizzle-orm": "^0.45.2",
-    "postgres": "^3.4.5",
-    "ws": "^8.21.0"
+    "postgres": "^3.4.5"
   },
   "devDependencies": {
     "@biomejs/biome": "1.9.4",
     "@playwright/test": "^1.56.0",
     "@types/node": "^20.19.19",
-    "@types/ws": "^8.18.1",
     "dotenv-cli": "^10.0.0",
     "husky": "^9.1.7",
     "lint-staged": "^16.2.3",
@@ -129,5 +125,11 @@
       "hono": "^4.12.12",
       "@hono/node-server": "^1.19.13"
     }
-  }
+  },
+  "description": "Agent chat with project memory and retrieval citations. Derived from keinsaasforever/better-chatbot.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Yaaaan7/agent-knowledge-workspace.git"
+  },
+  "bugs": "https://github.com/Yaaaan7/agent-knowledge-workspace/issues"
 }

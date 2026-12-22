@@ -1,7 +1,7 @@
 # Full local stack: the app plus a Postgres with pgvector.
 #
 #   cp .env.example .env     # fill in the three required variables
-#   docker compose -f docker/compose.yml up -d --build
+#   docker compose --env-file .env -f docker/compose.yml up -d --build
 #
 # Redis is optional and off by default — start it with `--profile redis` to get
 # resumable chat streams. See docs/self-hosting.md for everything else.
@@ -11,29 +11,35 @@ services:
       context: ..
       dockerfile: ./docker/Dockerfile
     ports:
-      - '3000:3000'
+      - '127.0.0.1:3000:3000'
     environment:
       - NO_HTTPS=1
       # Overrides POSTGRES_URL from .env so the app reaches the container below
       # rather than a database on your host.
-      - POSTGRES_URL=postgres://postgres:postgres@postgres:5432/better_chatbot
+      - POSTGRES_URL=postgres://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-better_chatbot}
     env_file:
       - ../.env
     networks:
       - better-chatbot
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy
     restart: unless-stopped
 
   postgres:
     # pgvector is required: document embeddings are stored as vector(1536).
     image: pgvector/pgvector:pg17
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
     ports:
-      - '5432:5432'
+      - '127.0.0.1:5432:5432'
     environment:
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=postgres
-      - POSTGRES_DB=better_chatbot
+      - POSTGRES_USER=${POSTGRES_USER:-postgres}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      - POSTGRES_DB=${POSTGRES_DB:-better_chatbot}
     networks:
       - better-chatbot
     volumes:
@@ -47,7 +53,7 @@ services:
     image: redis:7-alpine
     profiles: [redis]
     ports:
-      - '6379:6379'
+      - '127.0.0.1:6379:6379'
     networks:
       - better-chatbot
     volumes:

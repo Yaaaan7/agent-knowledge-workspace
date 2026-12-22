@@ -5,5 +5,5 @@ export function getAgentsetRetrievalMinScore() {
 
 export function getAgentsetRetrievalRerankLimit() {
   const parsed = Number(process.env.AGENTSET_RETRIEVAL_RERANK_LIMIT);
-  return Number.isFinite(parsed) && parsed >= 1 ? Math.min(parsed, 10) : 5;
+  return Number.isInteger(parsed) && parsed >= 1 ? Math.min(parsed, 10) : 5;
 }

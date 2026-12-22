@@ -1,3 +1,4 @@
+import { rankSources } from "./rank-sources";
 import type { RetrievalSource } from "@/lib/citations/retrieval-source";
 import { getAgentsetRetrievalMinScore } from "./retrieval-config";
 
@@ -5,9 +6,8 @@ export function filterRelevantRetrievalResults(
   results: RetrievalSource[],
   minScore = getAgentsetRetrievalMinScore(),
 ): RetrievalSource[] {
-  if (!results.length) return [];
-
-  const sorted = [...results].sort((a, b) => b.similarity - a.similarity);
+  const sorted = rankSources(results, 0);
+  if (!sorted.length) return [];
   const topScore = sorted[0]?.similarity ?? 0;
   if (topScore < minScore) return [];
 
@@ -16,7 +16,5 @@ export function filterRelevantRetrievalResults(
     return [];
   }
 
-  return sorted
-    .filter((result) => result.similarity >= minScore)
-    .map((result, index) => ({ ...result, rank: index + 1 }));
+  return sorted.filter((result) => result.similarity >= minScore);
 }

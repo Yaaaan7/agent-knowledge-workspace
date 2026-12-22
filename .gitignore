@@ -75,3 +75,17 @@ apps/desktop/build/
 
 # gateway compile output
 apps/gateway/dist/
+
+# Local secrets, dumps, machine settings and tool caches
+*.key
+*.p12
+*.pfx
+*.sqlite*
+*.dump
+*.log
+*.bak
+.idea/
+.vscode/
+.pnpm-store/
+.envrc
+!.env.example

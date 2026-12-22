@@ -2,13 +2,13 @@ import path from "path";
 import * as fs from "fs";
 
 const CONFIG_TEMPLATE = `
-import { type OpenAICompatibleProvider } from "./src/lib/ai/create-openai-compatiable";
+import { type OpenAICompatibleProvider } from "./apps/web/src/lib/ai/create-openai-compatiable";
 
 const providers: OpenAICompatibleProvider[] = [
   // example
   // {
   //   provider: "Groq",
-  //   apiKey: "123",
+  //   apiKey: "",
   //   baseUrl: "https://api.groq.com/openai/v1",
   //   models: [
   //     {
